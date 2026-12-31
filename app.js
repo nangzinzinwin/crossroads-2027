@@ -15,7 +15,7 @@
   const STORAGE_KEY = "_crossroads_receipt";
   const ENCODED_RECEIPT = "S0VZPUJPT00yNw=="; // Base64("KEY=BOOM27")
 
-  // Audio asset paths (graceful fallback if MP3 files are not uploaded yet)
+  // Audio asset paths 
   const boomAudio = new Audio("audio/boom.m4a");
   const songAudio = new Audio("audio/song.m4a");
   songAudio.loop = true;
@@ -418,7 +418,7 @@
     });
   }
 
-  // Boot sequence: Café Crossroads cover -> Public Safety Intercept
+  // Boot sequence: Café Crossroads cover to Public Safety Intercept
   requestAnimationFrame(() => {
     coverProgressFill.style.width = "88%";
   });
