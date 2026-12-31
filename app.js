@@ -16,8 +16,8 @@
   const ENCODED_RECEIPT = "S0VZPUJPT00yNw=="; // Base64("KEY=BOOM27")
 
   // Audio asset paths (graceful fallback if MP3 files are not uploaded yet)
-  const boomAudio = new Audio("audio/boom.mp3");
-  const songAudio = new Audio("audio/song.mp3");
+  const boomAudio = new Audio("audio/boom.m4a");
+  const songAudio = new Audio("audio/song.m4a");
   songAudio.loop = true;
   songAudio.volume = 0.65;
   boomAudio.volume = 0.85;
