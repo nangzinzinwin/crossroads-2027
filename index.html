@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Crossroads — Night Shift Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="phase-cover">
+  <!-- field_note_backup: CSM{t0wn_m0us3_0r_c0untry_m0us3} -->
+
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Stage 0: Café Crossroads Cover -->
+  <main id="cover-view" class="view-wrapper is-active">
+    <section class="cover-card">
+      <span class="cover-pill">CAFÉ CROSSROADS · 23:45</span>
+      <h1 class="cover-title">Opening Night Ledger</h1>
+      <p class="cover-subtitle">Rain outside. Syncing archived dispatch...</p>
+      <div class="cover-progress-track">
+        <div id="cover-progress-fill" class="cover-progress-fill"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stage 1-3: Public Safety Intercept (Obsidian Vault) -->
+  <main id="vault-view" class="view-wrapper" hidden>
+    <section class="vault-card">
+      <header class="vault-header">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="mono-label">FILE // CROSSROADS · INTERCEPT</span>
+        </div>
+        <span class="mono-label muted">PUBLIC SAFETY DIV. 4</span>
+      </header>
+
+      <div class="vault-body">
+        <div class="subject-banner">
+          <!-- Minimalist Choker & Detonator Pin SVG (click triggers audio/boom.mp3) -->
+          <button
+            type="button"
+            id="pin-trigger"
+            class="emblem-button"
+            title="Inspect detonator pin"
+            aria-label="Inspect detonator pin"
+          >
+            <svg class="emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18H54" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.35" />
+              <path d="M10 24H54" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.35" />
+              <rect x="27" y="15" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.4" />
+              <line x1="32" y1="27" x2="32" y2="35" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="32" cy="45" r="10" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="32" cy="45" r="5.5" stroke="currentColor" stroke-width="1" stroke-opacity="0.45" />
+            </svg>
+          </button>
+
+          <div class="subject-copy">
+            <h1 class="editorial-title">Pin Pulled Before Midnight</h1>
+            <p class="vault-description">
+              Browser-only CTF simulation. Elevate your Public Safety clearance and reverse
+              the detonator cipher before the alley closes on 2026.
+            </p>
+          </div>
+        </div>
+
+        <!-- Shown automatically on mobile/tablet screens only -->
+        <aside id="mobile-notice" class="mobile-notice" role="note">
+          <div class="mobile-notice-content">
+            <svg class="notice-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2.25" y="3.25" width="15.5" height="10.5" rx="1.75" stroke="currentColor" stroke-width="1.35" />
+              <path d="M7 16.75H13M10 13.75V16.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            </svg>
+            <div class="notice-copy">
+              <span class="mono-label gold-text">DESKTOP RECOMMENDED</span>
+              <p class="notice-text">
+                Open this link in a desktop browser to inspect Cookies, LocalStorage, and DevTools.
+              </p>
+            </div>
+          </div>
+          <button type="button" id="copy-url-btn" class="notice-copy-btn mono">Copy URL</button>
+        </aside>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">SUBJECT</span>
+            <span class="meta-value mono">BOMB // REZE</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">CLEARANCE</span>
+            <span id="clearance-badge" class="meta-value mono">CIVILIAN</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">COUNTDOWN</span>
+            <span id="vault-timer" class="meta-value mono">15:00</span>
+          </div>
+        </div>
+
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-dot" id="audio-status-dot"></span>
+            <span class="mono-label muted" id="audio-label">INTERCEPTED VOICE · CAFÉ TAPE</span>
+          </div>
+          <button type="button" id="locked-audio-btn" class="audio-toggle-btn mono">
+            <svg class="btn-icon icon-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <path d="M2.5 1.75L10.25 6L2.5 10.25V1.75Z" />
+            </svg>
+            <svg class="btn-icon icon-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+              <rect x="2.25" y="1.75" width="2.5" height="8.5" rx="0.6" />
+              <rect x="7.25" y="1.75" width="2.5" height="8.5" rx="0.6" />
+            </svg>
+            <span class="btn-label">Play Tape</span>
+          </button>
+        </div>
+
+        <div class="manifest-box">
+          <div class="manifest-row">
+            <span class="mono">/intel/crossroads_alley.log.enc</span>
+            <span class="tag-locked">ARMED</span>
+          </div>
+          <div class="manifest-row">
+            <span class="mono">/intel/school_pool_tape.enc</span>
+            <span class="tag-locked">ARMED</span>
+          </div>
+          <div class="manifest-row">
+            <span class="mono">/ending/2027_alternate_route.enc</span>
+            <span class="tag-locked">ARMED</span>
+          </div>
+        </div>
+
+        <form id="defuse-form" class="decrypt-form" autocomplete="off">
+          <input
+            type="text"
+            id="flag-input"
+            class="vault-input mono"
+            placeholder="Enter defusal flag — CSM2027{...}"
+            spellcheck="false"
+            aria-label="Defusal flag"
+          />
+          <button type="submit" class="vault-button">Defuse Pin</button>
+        </form>
+
+        <div id="vault-feedback" class="vault-feedback mono" role="status">
+          Awaiting Division 4 clearance and valid defusal key.
+        </div>
+      </div>
+
+      <footer class="vault-footer">
+        <span class="mono-label muted">ENUMERATE: COOKIES · STORAGE · APP.JS</span>
+        <span class="mono-label muted">CROSSROADS // 2027</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Finale: Alternate Ending (Champagne Gold 2027) -->
+  <main id="celebration-view" class="view-wrapper" hidden>
+    <section class="vault-card champagne-card">
+      <header class="vault-header champagne-header">
+        <div class="status-indicator">
+          <span class="status-dot gold-dot"></span>
+          <span class="mono-label gold-text">PIN SECURED · ROUTE OVERWRITTEN</span>
+        </div>
+        <span class="mono-label muted">CAFÉ CROSSROADS // 2027</span>
+      </header>
+
+      <div class="celebration-body">
+        <!-- Minimalist White Flower Line-Art SVG -->
+        <div class="flower-emblem" aria-hidden="true">
+          <svg class="flower-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+              <path d="M32 32 C26 22, 26 11, 32 8 C38 11, 38 22, 32 32 Z" />
+              <path d="M32 32 C26 22, 26 11, 32 8 C38 11, 38 22, 32 32 Z" transform="rotate(72 32 32)" />
+              <path d="M32 32 C26 22, 26 11, 32 8 C38 11, 38 22, 32 32 Z" transform="rotate(144 32 32)" />
+              <path d="M32 32 C26 22, 26 11, 32 8 C38 11, 38 22, 32 32 Z" transform="rotate(216 32 32)" />
+              <path d="M32 32 C26 22, 26 11, 32 8 C38 11, 38 22, 32 32 Z" transform="rotate(288 32 32)" />
+              <circle cx="32" cy="32" r="3.2" fill="currentColor" fill-opacity="0.25" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="verified-flag" class="flag-pill mono"></div>
+        <h1 class="editorial-title gold-title">Happy New Year 2027</h1>
+        <p class="celebration-message">
+          Mission cleared. You actually pulled it off — I survived the arc and made it to 2027.
+          The lights at Café Crossroads are still on, and I'm saving you a seat. Happy New Year.
+        </p>
+        <p class="celebration-signature">— Reze</p>
+
+        <div class="divider-line"></div>
+
+        <div class="finale-controls">
+          <button type="button" id="finale-audio-btn" class="audio-toggle-btn gold-btn mono">
+            <svg class="btn-icon icon-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M2.5 1.75L10.25 6L2.5 10.25V1.75Z" />
+            </svg>
+            <svg class="btn-icon icon-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <rect x="2.25" y="1.75" width="2.5" height="8.5" rx="0.6" />
+              <rect x="7.25" y="1.75" width="2.5" height="8.5" rx="0.6" />
+            </svg>
+            <span class="btn-label">Pause Song</span>
+          </button>
+          <span class="celebration-footnote mono-label muted">
+            TAP SKY FOR GOLD EMBERS
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
